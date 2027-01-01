@@ -39,6 +39,10 @@ jobs:
             build-tools;35.0.0
           accept-android-sdk-licenses: true
 
+      - name: Accept Android SDK licenses
+        run: |
+          yes | "${ANDROID_SDK_ROOT:-$ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses || true
+
       - name: Build debug APK
         run: gradle assembleDebug
 
